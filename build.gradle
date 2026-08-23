@@ -31,9 +31,7 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
-processResources {
-    filteringCharset = 'UTF-8'
-}
+
 
 // Make sure the final jar has a predictable, simple name.
 jar {
