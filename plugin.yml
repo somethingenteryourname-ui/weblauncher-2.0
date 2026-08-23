@@ -1,0 +1,17 @@
+name: WebLauncher
+version: '1.0.0'
+main: com.weblauncher.WebLauncherPlugin
+api-version: '1.21'
+author: You
+description: Adds a special White Dye that throws an egg; on hitting a player it traps them in temporary cobwebs.
+
+commands:
+  webitem:
+    description: Gives you the special Web Launcher White Dye.
+    usage: /webitem
+    permission: weblauncher.use
+
+permissions:
+  weblauncher.use:
+    description: Allows using /webitem and activating the Web Launcher ability.
+    default: true

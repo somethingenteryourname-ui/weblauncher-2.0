@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.weblauncher'
+version = '1.0.0'
+description = 'Adds a special White Dye ability that traps players in temporary cobwebs.'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    // "provided" style dependency - the real classes are supplied by the
+    // Paper server at runtime, so they are NOT bundled into our jar.
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+}
+
+// Make sure the final jar has a predictable, simple name.
+jar {
+    archiveBaseName.set('WebLauncher')
+    archiveVersion.set(project.version.toString())
+}
